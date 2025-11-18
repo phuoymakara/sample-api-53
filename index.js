@@ -18,11 +18,11 @@ app.post('/api/hello', async (req, res) => {
             method: "POST",
             headers: {
                 // CAUTION: In production, store this token in an Environment Variable (.env)
-                'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7ImlkIjoiMTc0MGU5NzE1YzkyNDQ2OSJ9LCJpYXQiOjE3NDQxNjE4NTAsImV4cCI6MTc1MTkzNzg1MH0.JxSiaRKER31Vsgrh5FQ9qkTATl8ZWy7BQXushSnoEA8`,
+                'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7ImlkIjoiMTc0MGU5NzE1YzkyNDQ2OSJ9LCJpYXQiOjE3NjM0ODA4NDcsImV4cCI6MTc3MTI1Njg0N30._4K32M7bBdy5Us8yVLUN6LXvfYoWystqYKYFcXo0rac`,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                md5: '6017b61ec528d71df691fca2b9b93baa'
+                md5: 'ed05b1a9d0cb556af69639c5a4a30768'
             })
         });
 
