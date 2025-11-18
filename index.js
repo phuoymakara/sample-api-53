@@ -1,0 +1,63 @@
+import express from 'express';
+
+const app = express();
+
+const PORT = 3009;
+
+app.use(express.json());
+
+/**
+ * Route: GET /api/hello
+ * Description: A simple endpoint that returns a JSON greeting.
+ */
+app.post('/api/hello', async (req, res) => {
+    try {
+        // Making a request to the external NBC Bakong API
+        // Note: Native 'fetch' is available in Node.js v18+.
+        const response = await fetch("https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5", {
+            method: "POST",
+            headers: {
+                // CAUTION: In production, store this token in an Environment Variable (.env)
+                'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7ImlkIjoiMTc0MGU5NzE1YzkyNDQ2OSJ9LCJpYXQiOjE3NDQxNjE4NTAsImV4cCI6MTc1MTkzNzg1MH0.JxSiaRKER31Vsgrh5FQ9qkTATl8ZWy7BQXushSnoEA8`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                md5: '6017b61ec528d71df691fca2b9b93baa'
+            })
+        });
+
+        const data = await response.json();
+
+        res.status(200).json({
+            message: `Hello, Welcome to the small API.`,
+            timestamp: new Date().toISOString(),
+            status: 'success',
+            data: data
+        });
+    } catch (error) {
+        console.warn(error);
+        // Standard Error objects serialize to {}, so we explicitly send the message
+        res.status(500).json({
+            error
+        });
+    }
+});
+
+// ---------------------------------------------
+// Start the Server
+// ---------------------------------------------
+
+app.listen(PORT, () => {
+    console.log(`\n🎉 Server is running successfully!`);
+    console.log(`----------------------------------------`);
+    console.log(`Local URL: http://localhost:${PORT}`);
+    console.log(`Test Endpoint: http://localhost:${PORT}/api/hello`);
+    console.log(`Test with Query: http://localhost:${PORT}/api/hello?name=Gemini`);
+    console.log(`----------------------------------------\n`);
+});
+
+// To run this file, you must first initialize a Node.js project:
+// 1. Create a package.json file: npm init -y
+// 2. Install Express: npm install express
+// 3. Add "type": "module" to your package.json to enable 'import' syntax.
+// 4. Run the server: node server.js
