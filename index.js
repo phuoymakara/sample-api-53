@@ -2,7 +2,7 @@ import express from 'express';
 
 const app = express();
 
-const PORT = 3009;
+const PORT = 4006;
 
 app.use(express.json());
 
@@ -14,6 +14,7 @@ app.post('/api/hello', async (req, res) => {
     try {
         // Making a request to the external NBC Bakong API
         // Note: Native 'fetch' is available in Node.js v18+.
+        const {md5} = req.body;
         const response = await fetch("https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5", {
             method: "POST",
             headers: {
@@ -22,7 +23,7 @@ app.post('/api/hello', async (req, res) => {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                md5: 'ed05b1a9d0cb556af69639c5a4a30768'
+                md5: md5//'ed05b1a9d0cb556af69639c5a4a30768'
             })
         });
 
