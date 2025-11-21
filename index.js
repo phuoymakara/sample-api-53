@@ -10,11 +10,18 @@ app.use(express.json());
  * Route: GET /api/hello
  * Description: A simple endpoint that returns a JSON greeting.
  */
-app.post('/api/hello', async (req, res) => {
+app.post('/api/bakong', async (req, res) => {
     try {
         // Making a request to the external NBC Bakong API
         // Note: Native 'fetch' is available in Node.js v18+.
         const {md5} = req.body;
+        if(!md5){
+            return res.status(400).json({
+                message: "Bad Request: 'md5' parameter is required in the request body.",
+                status: 'fail',
+                data: null
+            });
+        }
         const response = await fetch("https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5", {
             method: "POST",
             headers: {
