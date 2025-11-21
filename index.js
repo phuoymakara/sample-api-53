@@ -13,7 +13,7 @@ app.use(express.json());
 app.post('/api/bakong', async (req, res) => {
     try {
         // Making a request to the external NBC Bakong API
-        // Note: Native 'fetch' is available in Node.js v18+.
+        // Note: Native 'fetch' is available in Node.js v18+. AA
         const {md5} = req.body;
         if(!md5){
             return res.status(400).json({
