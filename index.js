@@ -3,9 +3,8 @@ import express from 'express';
 const app = express();
 
 const PORT = 4006;
-
+app.use(cors());
 app.use(express.json());
-
 /**
  * Route: GET /api/hello
  * Description: A simple endpoint that returns a JSON greeting.
